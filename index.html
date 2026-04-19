@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WDesign Screenshot Full — Documentation</title>
+<style>
+:root{
+  --bg:#0d1117;
+  --panel:#161b22;
+  --border:#30363d;
+  --text:#c9d1d9;
+  --text-2:#8b949e;
+  --accent:#58a6ff;
+  --green:#3fb950;
+  --amber:#d29922;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:980px;margin:0 auto;padding:0 24px}
+header.nav{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:saturate(180%) blur(8px);
+  background:rgba(13,17,23,.85);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.2px}
+.brand-dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#a371f7);box-shadow:0 0 16px rgba(88,166,255,.35)}
+.nav-links{display:flex;gap:18px;font-size:14px;color:var(--text-2)}
+.nav-links a{color:var(--text-2)}
+.nav-links a:hover{color:var(--text)}
+.hero{padding:72px 0 36px;text-align:center}
+.hero h1{
+  margin:0 0 10px;
+  font-size:clamp(34px,5.5vw,52px);
+  letter-spacing:-.02em;
+  line-height:1.1;
+  background:linear-gradient(180deg,#fff,#b7c2cf);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero p{margin:0 auto 24px;max-width:720px;font-size:18px;color:var(--text-2)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.badge{font-size:12px;padding:4px 10px;border:1px solid var(--border);border-radius:999px;background:var(--panel);color:var(--text-2)}
+section{padding:40px 0;border-bottom:1px solid #151a21}
+section:last-of-type{border-bottom:none}
+h2{font-size:22px;margin:0 0 14px;letter-spacing:-.01em}
+h3{font-size:13px;margin:22px 0 8px;color:var(--text-2);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+p.lead{color:var(--text-2);margin-top:0}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.card{
+  background:linear-gradient(180deg,var(--panel),#11161d);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+  transition:transform .15s ease,border-color .15s ease;
+}
+.card:hover{transform:translateY(-2px);border-color:#3a434f}
+.card-icon{
+  width:30px;height:30px;display:grid;place-items:center;
+  border-radius:8px;background:#0e131a;border:1px solid var(--border);
+  color:var(--accent);margin-bottom:10px;
+}
+.card h4{margin:0 0 6px;font-size:15px}
+.card p{margin:0;color:var(--text-2);font-size:14px;overflow-wrap:anywhere}
+.card p code{
+  background:#0e131a;
+  border:1px solid var(--border);
+  padding:1px 4px;
+  border-radius:4px;
+  font-size:12.5px;
+  white-space:normal;
+  word-break:break-word;
+}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.grid-2{grid-template-columns:1fr}}
+pre{
+  position:relative;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:16px 14px;
+  overflow:auto;
+  margin:12px 0;
+  font-size:13.5px;
+}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;color:var(--text)}
+pre code{display:block;line-height:1.6;white-space:pre}
+.copy-btn{
+  position:absolute;top:8px;right:8px;
+  background:#21262d;border:1px solid var(--border);
+  color:var(--text-2);font-size:12px;padding:4px 8px;border-radius:6px;
+  cursor:pointer;opacity:0;transition:opacity .15s,background .15s,color .15s;
+}
+pre:hover .copy-btn{opacity:1}
+.copy-btn:hover{background:#30363d;color:var(--text)}
+.callout{
+  background:rgba(88,166,255,.08);
+  border:1px solid rgba(88,166,255,.25);
+  border-radius:10px;
+  padding:12px 14px;
+  color:#b6d8ff;
+  font-size:14px;
+  margin:10px 0;
+}
+.kbd{
+  background:#21262d;border:1px solid var(--border);border-bottom-width:2px;
+  padding:2px 6px;border-radius:6px;font-size:12px;font-family:ui-monospace;
+}
+ul.clean{list-style:none;padding:0;margin:8px 0 0}
+ul.clean li{padding:10px 0;border-bottom:1px dashed var(--border);color:var(--text-2)}
+ul.clean li:last-child{border-bottom:0}
+.tree{color:#7ee787}
+.step{
+  display:flex;gap:12px;align-items:flex-start;margin:12px 0;
+}
+.step-num{
+  flex:0 0 24px;height:24px;border-radius:6px;background:#21262d;border:1px solid var(--border);
+  display:grid;place-items:center;font-size:12px;color:var(--text-2);margin-top:2px;
+}
+footer{padding:48px 0 80px;text-align:center;color:var(--text-2);font-size:13px}
+hr.sep{border:0;border-top:1px solid var(--border);margin:24px 0}
+.small{font-size:13px;color:var(--text-2)}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="container nav-inner">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>WDesign Screenshot Full</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="#script">Script</a>
+      <a href="#examples">Examples</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>WDesign Screenshot Full</h1>
+    <p>Capture any design system, perfectly named, with live progress</p>
+    <div class="badges">
+      <span class="badge">Python 3.9+</span>
+      <span class="badge">Playwright</span>
+      <span class="badge">tqdm live progress</span>
+      <span class="badge">v9.1</span>
+      <span class="badge">MIT</span>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>Features</h2>
+    <p class="lead">A Playwright-based website screenshotter built for design systems. It crawls the left navigation, names files intelligently, and captures full-page PNGs with zero manual work.</p>
+    <div class="features">
+      <div class="card">
+        <div class="card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h13"/></svg>
+        </div>
+        <h4>Auto left-nav naming</h4>
+        <p>Extracts link text from your nav, slugifies it, and prefixes with order: <code>01-foundations-color.png</code></p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V6a2 2 0 0 1 2-2h2M18 4h2a2 2 0 0 1 2 2v2M4 16v2a2 2 0 0 0 2 2h2M18 20h2a2 2 0 0 0 2-2v-2"/><rect x="7" y="4" width="10" height="16" rx="1"/></svg>
+        </div>
+        <h4>Full-page capture</h4>
+        <p>Uses <code>page.screenshot(full_page=True)</code> at 1440×900. Hides cookie banners automatically.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l3-3 4 4 5-6"/></svg>
+        </div>
+        <h4>Live progress bars</h4>
+        <p>Built-in tqdm progress with per-page status. See exactly what's capturing, with failures logged.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 0 0 1-4-10 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <h4>Works on any site</h4>
+        <p>Atlassian, Carbon, Spectrum, Material, or your internal system. Just provide the left-nav CSS selector.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="prereqs">
+    <h2>Prerequisites</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Python</h3>
+        <pre><code>python --version  # 3.9 or newer</code></pre>
+      </div>
+      <div>
+        <h3>Packages</h3>
+        <pre><code>pip install playwright tqdm</code></pre>
+      </div>
+    <h3>Browsers</h3>
+    <pre><code>playwright install chromium</code></pre>
+  </section>
+
+  <section id="install">
+    <h2>Installation</h2>
+    <div class="step"><div class="step-num">1</div><div>Copy the full script below into a file named <code>wdesign_screenshot_full.py</code></div></div>
+    <div class="step"><div class="step-num">2</div><div>Install prerequisites above</div></div>
+    <div class="step"><div class="step-num">3</div><div>Run it from your terminal</div></div>
+  </section>
+
+  <section id="quickstart">
+    <h2>Quick start</h2>
+    <pre><code>python wdesign_screenshot_full.py</code></pre>
+    <div class="callout">
+      <strong>Two prompts:</strong><br>
+      Design System URL › <span style="color:#c9d1d9">https://atlassian.design</span><br>
+      Left-nav selector [nav a, aside a] › <span style="color:#c9d1d9">nav a</span>
+    </div>
+    <p class="small">Tip: Leave the selector blank to use the default <code>nav a, aside a, [role='navigation'] a</code></p>
+  </section>
+
+  <section id="script">
+    <h2>Full Python script <span style="color:var(--text-2);font-weight:400">— v9.1</span></h2>
+    <pre><code>"""
+WDesign Screenshot Full v9.1
+Playwright-based design system screenshotter with auto left-nav naming
+"""
+
+import re
+import time
+from pathlib import Path
+from urllib.parse import urlparse
+
+from playwright.sync_api import sync_playwright
+from tqdm import tqdm
+
+def slugify(text: str) -&gt; str:
+    text = text.strip().lower()
+    text = re.sub(r'[^\w\s-]', '', text)
+    text = re.sub(r'[\s_-]+', '-', text)
+    return text[:80] or 'page'
+
+def clean_selector(s: str) -&gt; str:
+    return s if s else "nav a, aside a, [role='navigation'] a"
+
+def main():
+    print("\nWDesign Screenshot Full v9.1\n")
+    base_url = input("Design System URL › ").strip()
+    if not base_url.startswith("http"):
+        base_url = "https://" + base_url
+    
+    selector_input = input("Left-nav selector [nav a, aside a] › ").strip()
+    selector = clean_selector(selector_input)
+
+    parsed = urlparse(base_url)
+    domain = parsed.netloc.replace(".", "_")
+    out_dir = Path("screenshots") / domain
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        context = browser.new_context(viewport={"width": 1440, "height": 900})
+        page = context.new_page()
+        
+        print(f"\n→ Loading {base_url}...")
+        page.goto(base_url, wait_until="networkidle", timeout=60000)
+        time.sleep(1.5)
+
+        # Extract left-nav links
+        links = page.eval_on_selector_all(selector, """els =&gt; els.map(e =&gt; {
+            return {
+                text: e.innerText.trim(),
+                href: e.href,
+                depth: (e.closest('li') ? (e.closest('li').parentElement.closest('li') ? 2 : 1) : 0)
+            }
+        })""")
+
+        # Filter same-origin and dedupe
+        seen = set()
+        items = []
+        for l in links:
+            href = l['href']
+            text = l['text']
+            if not href or not text: continue
+            if urlparse(href).netloc != parsed.netloc: continue
+            if href in seen: continue
+            if len(text) &lt; 2 or len(text) &gt; 60: continue
+            seen.add(href)
+            items.append(l)
+
+        if not items:
+            print("! No left-nav links found. Try a different selector.")
+            return
+
+        print(f"✓ Found {len(items)} pages\n")
+
+        for idx, item in enumerate(tqdm(items, desc="Capturing", unit="page", ncols=80), 1):
+            name = slugify(item['text'])
+            prefix = f"{idx:02d}"
+            if item.get('depth') == 2:
+                prefix = f"{idx:02d}-sub"
+            
+            filename = out_dir / f"{prefix}-{name}.png"
+            
+            try:
+                page.goto(item['href'], wait_until="networkidle", timeout=45000)
+                # Hide cookie banners, etc.
+                page.evaluate("() =&gt; { document.querySelectorAll('[id*=cookie],[class*=cookie]').forEach(e=&gt;e.remove()) }")
+                time.sleep(0.5)
+                page.screenshot(path=str(filename), full_page=True)
+                tqdm.write(f"  {filename.name}")
+            except Exception as e:
+                tqdm.write(f"  ✗ Failed {item['text']}: {e}")
+
+        browser.close()
+    
+    print(f"\nDone! Screenshots saved to ./{out_dir}\n")
+
+if __name__ == "__main__":
+    main()</code></pre>
+  </section>
+
+  <section id="examples">
+    <h2>Usage examples</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Atlassian Design</h3>
+        <pre><code>python wdesign_screenshot_full.py
+# URL: https://atlassian.design
+# Selector: nav a</code></pre>
+      </div>
+      <div>
+        <h3>Components subpath only</h3>
+        <pre><code>python wdesign_screenshot_full.py
+# URL: https://atlassian.design/components
+# Selector: [data-testid="side-navigation"] a</code></pre>
+      </div>
+    <h3>IBM Carbon</h3>
+    <pre><code>python wdesign_screenshot_full.py
+# URL: https://carbondesignsystem.com
+# Selector: .cds--side-nav__navigation a</code></pre>
+  </section>
+
+  <section id="output">
+    <h2>Output structure</h2>
+    <pre><code class="tree">screenshots/
+└── atlassian_design/
+    ├── 01-home.png
+    ├── 02-foundations.png
+    ├── 03-design-tokens.png
+    ├── 04-components.png
+    ├── 05-components-button.png
+    ├── 06-components-button--sub-usage.png
+    ├── 07-components-textfield.png
+    └── ...</code></pre>
+    <p class="small">Files are ordered by left-nav appearance. Sub-items get <code>-sub</code> prefix for easy grouping.</p>
+  </section>
+
+  <section id="tips">
+    <h2>Tips</h2>
+    <ul class="clean">
+      <li><strong>Find the right selector:</strong> Open DevTools → right-click a left-nav link → Copy → Copy selector. Test with <code>document.querySelectorAll('your selector')</code> in console.</li>
+      <li><strong>Debug visually:</strong> Change <code>headless=True</code> to <code>headless=False</code> to watch the capture.</li>
+      <li><strong>Slow sites:</strong> Increase <code>time.sleep(0.5)</code> to <code>2</code> after <code>page.goto</code> for SPAs.</li>
+      <li><strong>Mobile screenshots:</strong> Edit viewport to <code>{"width": 390, "height": 844}</code> in <code>new_context</code>.</li>
+      <li><strong>Preserve casing:</strong> Remove <code>.lower()</code> from <code>slugify()</code> if you want <code>ColorPalette.png</code> instead of <code>color-palette.png</code>.</li>
+    </ul>
+  </section>
+
+  <hr class="sep">
+
+  <section>
+    <h2>Why this works</h2>
+    <p class="lead">Most design systems use semantic left navigation. Instead of manually listing 100+ URLs, WDesign reads the DOM once, deduplicates same-origin links, and captures each with networkidle waiting. The tqdm bar gives you live progress — perfect for large systems.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>WDesign Screenshot Full • Released under MIT License • Built for design engineers</p>
+    <p class="small">Playwright™ is a trademark of Microsoft. This tool is not affiliated with Atlassian, IBM, or any design system.</p>
+  </div>
+</footer>
+
+<script>
+function addCopyButtons(){
+  document.querySelectorAll('pre').forEach(pre=>{
+    if(pre.querySelector('.copy-btn')) return;
+    const btn=document.createElement('button');
+    btn.className='copy-btn';
+    btn.type='button';
+    btn.textContent='Copy';
+    btn.addEventListener('click', async ()=>{
+      const code=pre.querySelector('code')?.innerText || pre.innerText;
+      try{
+        await navigator.clipboard.writeText(code);
+        btn.textContent='Copied!';
+        setTimeout(()=>btn.textContent='Copy',1400);
+      }catch(e){
+        btn.textContent='Error';
+      }
+    });
+    pre.appendChild(btn);
+  });
+}
+document.addEventListener('DOMContentLoaded', addCopyButtons);
+</script>
+</body>
+</html>
