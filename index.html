@@ -14,6 +14,59 @@
   --accent:#58a6ff;
   --green:#3fb950;
   --amber:#d29922;
+  --header-bg:rgba(13,17,23,.85);
+  --hover:#161b22;
+  --code-bg:#0e131a;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#ffffff;
+    --panel:#f6f8fa;
+    --border:#d0d7de;
+    --text:#1f2328;
+    --text-2:#57606a;
+    --accent:#0969da;
+    --green:#1a7f37;
+    --amber:#9a6700;
+    --header-bg:rgba(255,255,255,.85);
+    --hover:#f6f8fa;
+    --code-bg:#f0f3f6;
+  }
+}
+[data-theme="light"]{
+  --bg:#ffffff;
+  --panel:#f6f8fa;
+  --border:#d0d7de;
+  --text:#1f2328;
+  --text-2:#57606a;
+  --accent:#0969da;
+  --green:#1a7f37;
+  --amber:#9a6700;
+  --header-bg:rgba(255,255,255,.85);
+  --hover:#f6f8fa;
+  --code-bg:#f0f3f6;
+}
+[data-theme="light"] .hero h1{
+  background:linear-gradient(180deg,#1f2328,#57606a);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+[data-theme="light"] .card{
+  background:linear-gradient(180deg,var(--panel),#ffffff);
+}
+[data-theme="light"] .step-num{
+  background:var(--panel);
+}
+@media (prefers-color-scheme: light){
+  .hero h1{
+    background:linear-gradient(180deg,#1f2328,#57606a);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .card{
+    background:linear-gradient(180deg,var(--panel),#ffffff);
+  }
+  .step-num{
+    background:var(--panel);
+  }
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -31,15 +84,52 @@ a:hover{text-decoration:underline}
 header.nav{
   position:sticky;top:0;z-index:50;
   backdrop-filter:saturate(180%) blur(8px);
-  background:rgba(13,17,23,.85);
+  background:var(--header-bg);
   border-bottom:1px solid var(--border);
 }
-.nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px;position:relative}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.2px}
 .brand-dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#a371f7);box-shadow:0 0 16px rgba(88,166,255,.35)}
 .nav-links{display:flex;gap:18px;font-size:14px;color:var(--text-2)}
 .nav-links a{color:var(--text-2)}
 .nav-links a:hover{color:var(--text)}
+.menu-toggle{
+  display:none;
+  width:36px;height:36px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  border-radius:8px;
+  align-items:center;justify-content:center;
+  cursor:pointer;
+  color:var(--text-2);
+}
+.menu-toggle:hover{background:var(--hover);color:var(--text)}
+.menu-toggle svg{display:block}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.theme-toggle{
+  width:36px;height:36px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  border-radius:8px;
+  display:grid;place-items:center;
+  cursor:pointer;color:var(--text-2);
+}
+.theme-toggle:hover{background:var(--hover);color:var(--text)}
+@media (max-width:760px){
+  .menu-toggle{display:grid}
+  .nav-links{
+    position:absolute;top:62px;left:0;right:0;
+    background:var(--header-bg);
+    backdrop-filter:saturate(180%) blur(8px);
+    border-bottom:1px solid var(--border);
+    flex-direction:column;gap:0;
+    padding:8px 0;
+    display:none;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px 24px;display:block}
+  .nav-links a:hover{background:var(--hover)}
+}
 .hero{padding:72px 0 36px;text-align:center}
 .hero h1{
   margin:0 0 10px;
@@ -52,7 +142,7 @@ header.nav{
 .hero p{margin:0 auto 24px;max-width:720px;font-size:18px;color:var(--text-2)}
 .badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
 .badge{font-size:12px;padding:4px 10px;border:1px solid var(--border);border-radius:999px;background:var(--panel);color:var(--text-2)}
-section{padding:40px 0;border-bottom:1px solid #151a21}
+section{padding:40px 0;border-bottom:1px solid var(--border)}
 section:last-of-type{border-bottom:none}
 h2{font-size:22px;margin:0 0 14px;letter-spacing:-.01em}
 h3{font-size:13px;margin:22px 0 8px;color:var(--text-2);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
@@ -66,21 +156,30 @@ p.lead{color:var(--text-2);margin-top:0}
   transition:transform .15s ease,border-color .15s ease;
 }
 .card:hover{transform:translateY(-2px);border-color:#3a434f}
+[data-theme="light"] .card:hover{
+  border-color:#b6bec8;
+}
+@media (prefers-color-scheme: light){
+  .card:hover{
+    border-color:#b6bec8;
+  }
+}
 .card-icon{
   width:30px;height:30px;display:grid;place-items:center;
-  border-radius:8px;background:#0e131a;border:1px solid var(--border);
+  border-radius:8px;background:var(--code-bg);border:1px solid var(--border);
   color:var(--accent);margin-bottom:10px;
 }
 .card h4{margin:0 0 6px;font-size:15px}
 .card p{margin:0;color:var(--text-2);font-size:14px;overflow-wrap:anywhere}
 .card p code{
-  background:#0e131a;
+  background:var(--code-bg);
   border:1px solid var(--border);
   padding:1px 4px;
   border-radius:4px;
   font-size:12.5px;
   white-space:normal;
   word-break:break-word;
+  color:var(--text);
 }
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media (max-width:760px){.grid-2{grid-template-columns:1fr}}
@@ -104,28 +203,64 @@ pre code{display:block;line-height:1.6;white-space:pre}
 }
 pre:hover .copy-btn{opacity:1}
 .copy-btn:hover{background:#30363d;color:var(--text)}
+[data-theme="light"] .copy-btn{
+  background:#f6f8fa;border-color:var(--border);color:var(--text-2);
+}
+[data-theme="light"] .copy-btn:hover{
+  background:#eaeef2;color:var(--text);
+}
+@media (prefers-color-scheme: light){
+  .copy-btn{
+    background:#f6f8fa;border-color:var(--border);color:var(--text-2);
+  }
+  .copy-btn:hover{
+    background:#eaeef2;color:var(--text);
+  }
+}
 .callout{
   background:rgba(88,166,255,.08);
   border:1px solid rgba(88,166,255,.25);
   border-radius:10px;
   padding:12px 14px;
-  color:#b6d8ff;
+  color:#1f6feb;
   font-size:14px;
   margin:10px 0;
 }
+[data-theme="light"] .callout{
+  background:rgba(9,105,218,.08);
+  border:1px solid rgba(9,105,218,.25);
+  color:#0969da;
+}
+@media (prefers-color-scheme: light){
+  .callout{
+    background:rgba(9,105,218,.08);
+    border:1px solid rgba(9,105,218,.25);
+    color:#0969da;
+  }
+}
 .kbd{
   background:#21262d;border:1px solid var(--border);border-bottom-width:2px;
-  padding:2px 6px;border-radius:6px;font-size:12px;font-family:ui-monospace;
+  padding:2px 6px;border-radius:6px;font-size:12px;font-family:ui-monospace;color:var(--text);
+}
+[data-theme="light"] .kbd{
+  background:#f0f3f6;border-color:var(--border);border-bottom-width:2px;
+}
+@media (prefers-color-scheme: light){
+  .kbd{
+    background:#f0f3f6;border-color:var(--border);border-bottom-width:2px;
+  }
 }
 ul.clean{list-style:none;padding:0;margin:8px 0 0}
 ul.clean li{padding:10px 0;border-bottom:1px dashed var(--border);color:var(--text-2)}
 ul.clean li:last-child{border-bottom:0}
-.tree{color:#7ee787}
+.tree{color:#2da44e}
+[data-theme="light"] .tree{color:#1a7f37}
+@media (prefers-color-scheme: light){.tree{color:#1a7f37}}
 .step{
   display:flex;gap:12px;align-items:flex-start;margin:12px 0;
 }
 .step-num{
-  flex:0 0 24px;height:24px;border-radius:6px;background:#21262d;border:1px solid var(--border);
+  flex:0 0 24px;height:24px;border-radius:6px;background:var(--panel);border:1px solid var(--border);
   display:grid;place-items:center;font-size:12px;color:var(--text-2);margin-top:2px;
 }
 footer{padding:48px 0 80px;text-align:center;color:var(--text-2);font-size:13px}
@@ -140,7 +275,16 @@ hr.sep{border:0;border-top:1px solid var(--border);margin:24px 0}
       <span class="brand-dot"></span>
       <span>WDesign Screenshot Full</span>
     </div>
-    <nav class="nav-links">
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+    <nav class="nav-links" id="navLinks">
       <a href="#features">Features</a>
       <a href="#install">Install</a>
       <a href="#script">Script</a>
@@ -414,7 +558,50 @@ function addCopyButtons(){
     pre.appendChild(btn);
   });
 }
-document.addEventListener('DOMContentLoaded', addCopyButtons);
+function initMenu(){
+  const toggle=document.querySelector('.menu-toggle');
+  const nav=document.getElementById('navLinks');
+  if(!toggle||!nav) return;
+  toggle.addEventListener('click', ()=>{
+    const open=nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.querySelectorAll('a').forEach(a=>{
+    a.addEventListener('click', ()=>{
+      if(window.innerWidth<=760){
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded','false');
+      }
+    });
+  });
+}
+function initTheme(){
+  const btn=document.getElementById('themeToggle');
+  const sun=btn?.querySelector('.icon-sun');
+  const moon=btn?.querySelector('.icon-moon');
+  const saved=localStorage.getItem('theme');
+  const prefersDark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const initial=saved || (prefersDark ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', initial);
+  updateIcons(initial);
+  function updateIcons(theme){
+    if(!sun||!moon) return;
+    if(theme==='light'){ sun.style.display='block'; moon.style.display='none'; }
+    else { sun.style.display='none'; moon.style.display='block'; }
+  }
+  btn?.addEventListener('click', ()=>{
+    const current=document.documentElement.getAttribute('data-theme')==='light' ? 'light' : 'dark';
+    const next=current==='light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    updateIcons(next);
+  });
+}
+document.addEventListener('DOMContentLoaded', ()=>{
+  addCopyButtons();
+  initMenu();
+  initTheme();
+});
 </script>
 </body>
 </html>
